@@ -4,122 +4,193 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>monitor_full_database — Открытая инженерная база мониторов</title>
-  <meta name="description" content="Открытая база 2 710 мониторов (85 брендов): лабораторные замеры OLED/Mini-LED/IPS, коды матриц, цены РФ с пошлиной, сравнение в лоб и 26 встроенных тестов проверки в ПВЗ." />
+  <meta name="description" content="Открытая база 2 710 мониторов (85 брендов): лабораторные замеры OLED/Mini-LED/IPS, коды матриц, цены РФ с пошлиной, сравнение в лоб и 26 встроенных HiDPI-тестов." />
   <meta name="yandex-distribution-verification" content="xkr6xrfzbxub7md6" />
   <link rel="canonical" href="https://tapocket.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="monitor_full_database — 2 710 мониторов, 85 брендов" />
-  <meta property="og:description" content="Инженерный каталог мониторов: 361 OLED, 235 Mini-LED, подбор по сценариям, цены РФ и 26 тестов проверки матрицы." />
+  <meta property="og:description" content="Инженерный каталог мониторов: 361 OLED, 235 Mini-LED, подбор по сценариям, цены РФ и 26 HiDPI-тестов экрана." />
   <meta property="og:url" content="https://tapocket.github.io/" />
   <meta property="og:image" content="https://tapocket.github.io/monitor_full_database/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="https://tapocket.github.io/monitor_full_database/favicon.svg" />
   <style>
     :root {
-      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
-      --muted: #475569; --accent: #005fb8; --accent-hover: #004c94; --chip: #eff6ff;
+      --ui-bg: #f8fafc; --ui-card: #ffffff; --ui-border: #e2e8f0; --ui-text: #0f172a;
+      --ui-muted: #475569; --ui-accent: #005fb8; --ui-accent-hover: #004c94; --ui-chip: #eff6ff;
+      --ui-header: #0f172a;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120; --card: #111827; --border: #1e293b; --text: #f1f5f9;
-        --muted: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --chip: #0f172a;
-      }
+    body.dark {
+      --ui-bg: #0b1120; --ui-card: #111827; --ui-border: #1e293b; --ui-text: #f1f5f9;
+      --ui-muted: #94a3b8; --ui-accent: #38bdf8; --ui-accent-hover: #0ea5e9; --ui-chip: #0f172a;
+      --ui-header: #0b1120;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.55;
+      background: var(--ui-bg); color: var(--ui-text); line-height: 1.55; transition: background .15s, color .15s;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
-    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-    .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--chip); border: 1px solid var(--border); color: var(--accent); font-weight: 600; }
+    .topbar {
+      background: var(--ui-header); color: #f8fafc; border-bottom: 1px solid #1e293b;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: #fff; text-decoration: none; }
+    .brand-icon { width: 26px; height: 26px; border-radius: 7px; background: #005fb8; display: inline-flex; align-items: center; justify-content: center; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-link {
+      color: #cbd5e1; text-decoration: none; font-size: 12.5px; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid #334155; transition: .15s;
+    }
+    .pill-link:hover { color: #fff; border-color: #38bdf8; }
+    .theme-btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px;
+      padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .theme-btn:hover { border-color: #38bdf8; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
     .hero {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 32px 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      background: var(--ui-card); border: 1px solid var(--ui-border); border-radius: 16px;
+      padding: 30px 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
-    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
-    .lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); max-width: 760px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      color: var(--ui-accent); background: var(--ui-chip); border: 1px solid var(--ui-border);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.18; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 22px; font-size: 15px; color: var(--ui-muted); max-width: 780px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
-      font-weight: 700; font-size: 15px; text-decoration: none; transition: 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 14px; text-decoration: none; transition: .15s ease;
     }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--chip); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--accent); }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-    .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    h2 { margin: 32px 0 14px; font-size: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .btn-primary { background: #005fb8; color: #ffffff; }
+    .btn-primary:hover { background: #004c94; }
+    .btn-secondary { background: var(--ui-chip); color: var(--ui-text); border: 1px solid var(--ui-border); }
+    .btn-secondary:hover { border-color: var(--ui-accent); color: var(--ui-accent); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }
+    .stat { background: var(--ui-bg); border: 1px solid var(--ui-border); border-radius: 12px; padding: 13px 15px; }
+    .stat-num { font-size: 21px; font-weight: 800; color: var(--ui-accent); }
+    .stat-lbl { font-size: 12px; color: var(--ui-muted); margin-top: 2px; }
+    h2 { margin: 28px 0 12px; font-size: 18px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
     .card {
-      display: block; text-decoration: none; color: inherit; background: var(--card);
-      border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; transition: 0.15s ease;
+      display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit;
+      background: var(--ui-card); border: 1px solid var(--ui-border); border-radius: 14px;
+      padding: 18px; transition: border-color .15s ease, transform .15s ease;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
-    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .card:hover { border-color: var(--ui-accent); transform: translateY(-2px); }
+    .card-head { display: flex; align-items: center; gap: 10px; }
+    .card-ico {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--ui-chip); color: var(--ui-accent);
+      border: 1px solid var(--ui-border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ui-text); }
+    .card p { margin: 0; font-size: 13px; color: var(--ui-muted); }
+    svg.ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     footer {
-      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
-      font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 8px;
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--ui-border);
+      font-size: 12.5px; color: var(--ui-muted); display: flex; flex-direction: column; gap: 8px;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a { color: var(--ui-accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    .verify { font-size: 11px; opacity: 0.55; }
+    .verify { font-size: 11px; opacity: 0.45; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">monitor_full_database</div>
-      <div class="badge">Открытый Zero-CDN портал • Обновляется ежедневно</div>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://tapocket.github.io/monitor_full_database/">
+        <span class="brand-icon">
+          <svg class="ico" style="color:#fff" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </span>
+        <span>monitor_full_database</span>
+      </a>
+      <div class="top-actions">
+        <a class="pill-link" href="https://tapocket.github.io/monitor_full_database/">Открыть портал</a>
+        <a class="pill-link" href="https://github.com/tapocket/monitor_full_database" target="_blank" rel="noopener">GitHub</a>
+        <button id="btnThemeRoot" type="button" class="theme-btn" aria-label="Переключить тему">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="lblThemeRoot">Тема</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
+  <main class="wrap">
     <section class="hero">
+      <div class="eyebrow">Открытый Zero-CDN WinUI 3 портал • Обновляется ежедневно</div>
       <h1>Инженерная база мониторов с реальными замерами и ценами РФ</h1>
       <p class="lead">
-        Независимый справочник для выбора и проверки мониторов: точные коды матриц, лабораторные замеры яркости и отклика, расчёт итоговой цены «на руки» с учётом таможенной пошлины РФ, совместимость с PS5/Xbox/MacBook и 26 встроенных тестов проверки в ПВЗ.
+        Независимый справочник для выбора и проверки мониторов: точные коды матриц, лабораторные замеры яркости и отклика, расчёт итоговой цены «на руки» с учётом пошлины РФ, совместимость с PS5/Xbox/MacBook и 26 встроенных HiDPI-тестов экрана.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://tapocket.github.io/monitor_full_database/">Открыть полный каталог (2 710 моделей) →</a>
-        <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=finder">Подобрать монитор по задачам</a>
-        <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=tests">Запустить тесты экрана в ПВЗ</a>
+        <a class="btn btn-primary" href="https://tapocket.github.io/monitor_full_database/">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <span>Открыть полную базу (2 710 моделей)</span>
+        </a>
+        <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=finder">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Подбор по 5 параметрам</span>
+        </a>
+        <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=tests">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+          <span>Ресурсы для тестов</span>
+        </a>
       </div>
       <div class="stats">
         <div class="stat"><div class="stat-num">2 710</div><div class="stat-lbl">Моделей в базе (85 брендов)</div></div>
         <div class="stat"><div class="stat-num">361</div><div class="stat-lbl">OLED / QD-OLED / Tandem</div></div>
         <div class="stat"><div class="stat-num">235</div><div class="stat-lbl">Mini-LED с зонами FALD</div></div>
         <div class="stat"><div class="stat-num">415+</div><div class="stat-lbl">Прямых карточек DNS и РФ</div></div>
-        <div class="stat"><div class="stat-num">26</div><div class="stat-lbl">HiDPI-тестов проверки матрицы</div></div>
+        <div class="stat"><div class="stat-num">26</div><div class="stat-lbl">HiDPI-тестов экрана</div></div>
       </div>
     </section>
 
-    <h2>Основные разделы портала</h2>
+    <h2>Разделы портала</h2>
     <div class="grid">
       <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=catalog">
-        <h3>📊 Полная база и умные фильтры</h3>
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <h3>Полная база и умные фильтры</h3>
+        </div>
         <p>Поиск по брендам, диагонали, разрешению, герцовке, поколению матрицы, DP 2.1, HDMI 2.1, USB-C PD и KVM.</p>
       </a>
       <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=market">
-        <h3>🛒 Рынок РФ и скидки</h3>
-        <p>Актуальные предложения в российских магазинах, динамика цен и автоматический расчёт пошлины при заказе из-за рубежа.</p>
-      </a>
-      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=flagships">
-        <h3>🏆 Флагманы и новинки</h3>
-        <p>Подборка топовых игровых и профессиональных моделей 2025–2026 годов с проверенными обзорами.</p>
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></span>
+          <h3>Подборки РФ и Флагманы</h3>
+        </div>
+        <p>Актуальные модели по цене/качеству в магазинах РФ (53) и подборка топовых флагманов 2025–2026 (41).</p>
       </a>
       <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=compare">
-        <h3>⚖️ Сравнение в лоб (до 4 моделей)</h3>
-        <p>Сводная таблица характеристик и автоматический вердикт: что лучше по контрасту, скорости, портам и цене.</p>
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M4 7h16M6 7l-3 7h6l-3-7zm12 0-3 7h6l-3-7z"/></svg></span>
+          <h3>Сравнение в лоб (до 4 моделей)</h3>
+        </div>
+        <p>Сводная таблица характеристик, фильтр различий и автоматический вердикт по контрасту, скорости и цене.</p>
+      </a>
+      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=panels_oem">
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <h3>Справочник (Матрицы, Ревизии, Сервис-меню)</h3>
+        </div>
+        <p>База OEM-матриц, список ревизий и красных флагов, коды сервисных меню 47 брендов и энциклопедия терминов.</p>
       </a>
       <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=guide">
-        <h3>📘 Гайд OLED vs Mini-LED и настройка</h3>
-        <p>Разбор технологий, практический чек-лист Windows 11 HDR Calibration, кабели VESA DP80 и подбор Overdrive.</p>
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <h3>Гайд OLED vs Mini-LED и настройка</h3>
+        </div>
+        <p>Сравнение технологий, практический чек-лист Windows 11 HDR Calibration, кабели VESA DP80 и подбор Overdrive.</p>
       </a>
       <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=tests">
-        <h3>🔬 26 HiDPI-тестов для проверки в ПВЗ</h3>
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></span>
+          <h3>Ресурсы для тестов (26 HiDPI-стендов)</h3>
+        </div>
         <p>Битые пиксели, IPS Glow, 9-зонный тинт, UFO Ghosting, VRR Flicker, FALD Blooming, резкость 1:1 и Chroma 4:4:4.</p>
       </a>
     </div>
@@ -127,11 +198,11 @@
     <footer>
       <div>
         <strong>Источники и благодарности:</strong>
-        <a href="https://docs.google.com/spreadsheets/d/1wTcNBG28l6VL7BXuO_vIlj0ncRNvrCEExy-iGrNFARU/edit?gid=830910660#gid=830910660" target="_blank" rel="noopener">Таблица сообщества «МАНИТОРЫ» (Гоша)</a> •
+        <a href="https://docs.google.com/spreadsheets/d/1wTcNBG28l6VL7BXuO_vIlj0ncRNvrCEExy-iGrNFARU/edit?gid=830910660#gid=830910660" target="_blank" rel="noopener">Таблица «МАНИТОРЫ» (автор Гоша)</a> •
+        <a href="https://www.youtube.com/@djunn/videos" target="_blank" rel="noopener">YouTube-канал «Джун»</a> •
         <a href="https://tftcentral.co.uk/category/reviews" target="_blank" rel="noopener">TFTCentral</a> •
         <a href="https://www.rtings.com/monitor" target="_blank" rel="noopener">RTINGS</a> •
         <a href="https://www.displayspecifications.com/" target="_blank" rel="noopener">DisplaySpecifications</a> •
-        <a href="https://t.me/djun1" target="_blank" rel="noopener">«Джун» (Telegram)</a> •
         <a href="https://testufo.com/ghosting" target="_blank" rel="noopener">Blur Busters TestUFO</a> •
         <a href="https://vesa.org/displayport-developer/certified-components/" target="_blank" rel="noopener">VESA DisplayPort</a>
       </div>
@@ -142,6 +213,29 @@
         <span class="verify">• xkr6xrfzbxub7md6</span>
       </div>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      const key = "mon_db_theme";
+      function apply(dark) {
+        document.body.classList.toggle("dark", dark);
+        const lbl = document.getElementById("lblThemeRoot");
+        if (lbl) lbl.textContent = dark ? "Светлая" : "Тёмная";
+      }
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      apply(saved ? saved === "dark" : prefersDark);
+      const btn = document.getElementById("btnThemeRoot");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = !document.body.classList.contains("dark");
+          apply(next);
+          try { localStorage.setItem(key, next ? "dark" : "light"); } catch (e) {}
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
