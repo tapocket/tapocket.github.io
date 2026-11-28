@@ -97,6 +97,18 @@
     footer a { color: var(--ui-accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     .verify { font-size: 11px; opacity: 0.45; }
+    .picker {
+      margin-top: 22px; background: var(--ui-card); border: 1px solid var(--ui-border);
+      border-radius: 14px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px;
+    }
+    .picker-field { display: flex; flex-direction: column; gap: 5px; min-width: 170px; flex: 1; }
+    .picker-field label { font-size: 12px; font-weight: 700; color: var(--ui-muted); }
+    .picker-field select {
+      padding: 9px 11px; border-radius: 9px; border: 1px solid var(--ui-border);
+      background: var(--ui-bg); color: var(--ui-text); font-size: 13.5px; font-weight: 600;
+    }
+    .picker-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 6px; font-size: 13px; font-weight: 600; }
+    .picker-checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -149,6 +161,36 @@
       </div>
     </section>
 
+
+    <h2>Подбор монитора за 30 секунд</h2>
+    <div class="picker" id="divRootQuickPicker">
+      <div class="picker-field">
+        <label for="selRootBudget">Бюджет «на руки»</label>
+        <select id="selRootBudget">
+          <option value="">Любой бюджет</option>
+          <option value="25000">До 25 000 ₽</option>
+          <option value="40000">До 40 000 ₽</option>
+          <option value="60000" selected>До 60 000 ₽</option>
+          <option value="100000">До 100 000 ₽</option>
+        </select>
+      </div>
+      <div class="picker-field">
+        <label for="selRootPanel">Тип матрицы</label>
+        <select id="selRootPanel">
+          <option value="">Любая матрица</option>
+          <option value="oled">OLED / QD-OLED (361)</option>
+          <option value="miniled">Mini-LED FALD (235)</option>
+          <option value="ips">IPS / Fast IPS</option>
+          <option value="va">VA / HVA</option>
+        </select>
+      </div>
+      <div class="picker-checks">
+        <label><input type="checkbox" id="chkRootRu" /> Только розница РФ</label>
+        <label><input type="checkbox" id="chkRoot2026" /> Новинки 2026</label>
+      </div>
+      <a id="lnkRootPickerGo" class="btn btn-primary" href="https://tapocket.github.io/monitor_full_database/#max=60000">Показать модели →</a>
+    </div>
+
     <h2>Разделы портала</h2>
     <div class="grid">
       <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=catalog">
@@ -195,6 +237,20 @@
       </a>
     </div>
 
+
+    <h2>Готовые тематические подборки (2026)</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/oled/">OLED и QD-OLED</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/miniled/">Mini-LED FALD</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/budget-25k/">До 25 000 ₽</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/27-qhd/">27″ QHD 180–360 Гц</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/4k-240hz/">4K 240 Гц+</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/ultrawide/">UltraWide 34″–49″</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/ps5-pro/">Для PS5 Pro / Xbox</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/macbook-hidpi/">Для MacBook HiDPI</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/tests/">26 HiDPI-тестов</a>
+    </div>
+
     <footer>
       <div>
         <strong>Источники и благодарности:</strong>
@@ -235,6 +291,31 @@
           try { localStorage.setItem(key, next ? "dark" : "light"); } catch (e) {}
         });
       }
+
+      function syncRootPickerUrl() {
+        const p = new URLSearchParams();
+        const b = (document.getElementById("selRootBudget") || {}).value || "";
+        const pan = (document.getElementById("selRootPanel") || {}).value || "";
+        const ru = (document.getElementById("chkRootRu") || {}).checked;
+        const y26 = (document.getElementById("chkRoot2026") || {}).checked;
+        if (b) p.set("max", b);
+        if (pan === "oled") p.set("oled", "1");
+        else if (pan === "miniled") p.set("miniled", "1");
+        else if (pan === "ips") p.set("panel", "IPS");
+        else if (pan === "va") p.set("panel", "VA");
+        if (ru) p.set("ru", "1");
+        if (y26) p.set("2026", "1");
+        const lnk = document.getElementById("lnkRootPickerGo");
+        if (lnk) {
+          const qs = p.toString();
+          lnk.href = "https://tapocket.github.io/monitor_full_database/" + (qs ? ("#" + qs) : "");
+        }
+      }
+      ["selRootBudget", "selRootPanel", "chkRootRu", "chkRoot2026"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", syncRootPickerUrl);
+      });
+      syncRootPickerUrl();
     })();
   </script>
 </body>
