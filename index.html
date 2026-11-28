@@ -3,56 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>monitor_full_database — Открытая инженерная база мониторов</title>
+  <title>monitor_full_database — База мониторов</title>
   <meta name="description" content="Открытая база 2 710 мониторов (85 брендов): лабораторные замеры OLED/Mini-LED/IPS, коды матриц, цены РФ с пошлиной, сравнение в лоб и 26 встроенных HiDPI-тестов." />
   <meta name="yandex-distribution-verification" content="xkr6xrfzbxub7md6" />
   <link rel="canonical" href="https://tapocket.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="monitor_full_database — 2 710 мониторов, 85 брендов" />
-  <meta property="og:description" content="Инженерный каталог мониторов: 361 OLED, 235 Mini-LED, подбор по сценариям, цены РФ и 26 HiDPI-тестов экрана." />
+  <meta property="og:description" content="Открытый каталог мониторов: 367 OLED, 236 Mini-LED, подбор по сценариям, цены РФ и 26 HiDPI-тестов экрана." />
   <meta property="og:url" content="https://tapocket.github.io/" />
   <meta property="og:image" content="https://tapocket.github.io/monitor_full_database/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="https://tapocket.github.io/monitor_full_database/favicon.svg" />
   <style>
     :root {
-      --ui-bg: #f8fafc; --ui-card: #ffffff; --ui-border: #e2e8f0; --ui-text: #0f172a;
-      --ui-muted: #475569; --ui-accent: #005fb8; --ui-accent-hover: #004c94; --ui-chip: #eff6ff;
-      --ui-header: #0f172a;
+      --ui-bg: #f3f3f3; --ui-card: #ffffff; --ui-border: rgba(0, 0, 0, 0.08); --ui-text: #1b1b1b;
+      --ui-muted: #5d5d5d; --ui-accent: #005fb8; --ui-accent-hover: #196ec0; --ui-chip: rgba(0, 95, 184, 0.08);
+      --ui-header: rgba(243, 243, 243, 0.88); --ui-control: rgba(255, 255, 255, 0.78);
     }
     body.dark {
-      --ui-bg: #0b1120; --ui-card: #111827; --ui-border: #1e293b; --ui-text: #f1f5f9;
-      --ui-muted: #94a3b8; --ui-accent: #38bdf8; --ui-accent-hover: #0ea5e9; --ui-chip: #0f172a;
-      --ui-header: #0b1120;
+      --ui-bg: #202020; --ui-card: #2c2c2c; --ui-border: rgba(255, 255, 255, 0.09); --ui-text: #f3f3f3;
+      --ui-muted: #a6a6a6; --ui-accent: #60cdff; --ui-accent-hover: #99ebff; --ui-chip: rgba(96, 205, 255, 0.12);
+      --ui-header: rgba(32, 32, 32, 0.88); --ui-control: rgba(44, 44, 44, 0.85);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--ui-bg); color: var(--ui-text); line-height: 1.55; transition: background .15s, color .15s;
     }
     .topbar {
-      background: var(--ui-header); color: #f8fafc; border-bottom: 1px solid #1e293b;
+      position: sticky; top: 0; z-index: 30;
+      background: var(--ui-header); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      color: var(--ui-text); border-bottom: 1px solid var(--ui-border);
     }
     .topbar-inner {
-      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      max-width: 1120px; margin: 0 auto; padding: 10px 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: #fff; text-decoration: none; }
-    .brand-icon { width: 26px; height: 26px; border-radius: 7px; background: #005fb8; display: inline-flex; align-items: center; justify-content: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; color: var(--ui-text); text-decoration: none; }
+    .brand-icon { width: 26px; height: 26px; border-radius: 6px; background: var(--ui-accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .pill-link {
-      color: #cbd5e1; text-decoration: none; font-size: 12.5px; font-weight: 600;
-      padding: 6px 11px; border-radius: 8px; border: 1px solid #334155; transition: .15s;
+      color: var(--ui-text); background: var(--ui-control); text-decoration: none; font-size: 12.5px; font-weight: 600;
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--ui-border); transition: .15s;
     }
-    .pill-link:hover { color: #fff; border-color: #38bdf8; }
+    .pill-link:hover { border-color: var(--ui-accent); color: var(--ui-accent); }
     .theme-btn {
-      background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px;
+      background: var(--ui-control); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: 6px;
       padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-    .theme-btn:hover { border-color: #38bdf8; }
+    .theme-btn:hover { border-color: var(--ui-accent); color: var(--ui-accent); }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
     .hero {
-      background: var(--ui-card); border: 1px solid var(--ui-border); border-radius: 16px;
-      padding: 30px 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      background: var(--ui-card); border: 1px solid var(--ui-border); border-radius: 12px;
+      padding: 28px 26px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
@@ -134,14 +136,18 @@
   <main class="wrap">
     <section class="hero">
       <div class="eyebrow">Открытый Zero-CDN WinUI 3 портал • Обновляется ежедневно</div>
-      <h1>Инженерная база мониторов с реальными замерами и ценами РФ</h1>
+      <h1>База мониторов с реальными замерами и ценами РФ</h1>
       <p class="lead">
         Независимый справочник для выбора и проверки мониторов: точные коды матриц, лабораторные замеры яркости и отклика, расчёт итоговой цены «на руки» с учётом пошлины РФ, совместимость с PS5/Xbox/MacBook и 26 встроенных HiDPI-тестов экрана.
       </p>
+      <form id="frmRootSearch" style="display:flex;gap:8px;margin-bottom:18px;max-width:560px;" action="https://tapocket.github.io/monitor_full_database/" method="get">
+        <input id="inpRootSearch" type="search" placeholder="Быстрый поиск модели, матрицы или OLED 240 Гц..." style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);font-size:14px;" />
+        <button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;padding:10px 18px;">Найти</button>
+      </form>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://tapocket.github.io/monitor_full_database/">
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-          <span>Открыть полную базу (2 710 моделей)</span>
+          <span>Открыть полную базу (<span id="lblRootCtaModels">2 713</span> моделей)</span>
         </a>
         <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=finder">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -153,10 +159,10 @@
         </a>
       </div>
       <div class="stats">
-        <div class="stat"><div class="stat-num">2 710</div><div class="stat-lbl">Моделей в базе (85 брендов)</div></div>
-        <div class="stat"><div class="stat-num">361</div><div class="stat-lbl">OLED / QD-OLED / Tandem</div></div>
-        <div class="stat"><div class="stat-num">235</div><div class="stat-lbl">Mini-LED с зонами FALD</div></div>
-        <div class="stat"><div class="stat-num">415+</div><div class="stat-lbl">Прямых карточек DNS и РФ</div></div>
+        <div class="stat"><div class="stat-num" id="statRootModels">2 745</div><div class="stat-lbl">Моделей в базе (85 брендов)</div></div>
+        <div class="stat"><div class="stat-num" id="statRootOled">367</div><div class="stat-lbl">OLED / QD-OLED / Tandem</div></div>
+        <div class="stat"><div class="stat-num" id="statRootMiniled">235</div><div class="stat-lbl">Mini-LED с зонами FALD</div></div>
+        <div class="stat"><div class="stat-num" id="statRootDirectRf">614+</div><div class="stat-lbl">Прямых карточек DNS и РФ</div></div>
         <div class="stat"><div class="stat-num">26</div><div class="stat-lbl">HiDPI-тестов экрана</div></div>
       </div>
     </section>
@@ -187,6 +193,7 @@
       <div class="picker-checks">
         <label><input type="checkbox" id="chkRootRu" /> Только розница РФ</label>
         <label><input type="checkbox" id="chkRoot2026" /> Новинки 2026</label>
+        <label><input type="checkbox" id="chkRootTrueHdr" /> Только True HDR</label>
       </div>
       <a id="lnkRootPickerGo" class="btn btn-primary" href="https://tapocket.github.io/monitor_full_database/#max=60000">Показать модели →</a>
     </div>
@@ -240,6 +247,8 @@
 
     <h2>Готовые тематические подборки (2026)</h2>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <a class="pill-link" style="color:var(--ui-accent);border-color:var(--ui-accent);background:var(--ui-card);font-weight:700;" href="https://tapocket.github.io/monitor_full_database/#hdr=1&rf=1">Настоящий HDR + РФ</a>
+      <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/true-hdr/">Топ True HDR</a>
       <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/oled/">OLED и QD-OLED</a>
       <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/miniled/">Mini-LED FALD</a>
       <a class="pill-link" style="color:var(--ui-text);border-color:var(--ui-border);background:var(--ui-card);" href="https://tapocket.github.io/monitor_full_database/seo/budget-25k/">До 25 000 ₽</a>
@@ -298,6 +307,7 @@
         const pan = (document.getElementById("selRootPanel") || {}).value || "";
         const ru = (document.getElementById("chkRootRu") || {}).checked;
         const y26 = (document.getElementById("chkRoot2026") || {}).checked;
+        const hdr = (document.getElementById("chkRootTrueHdr") || {}).checked;
         if (b) p.set("max", b);
         if (pan === "oled") p.set("oled", "1");
         else if (pan === "miniled") p.set("miniled", "1");
@@ -305,17 +315,47 @@
         else if (pan === "va") p.set("panel", "VA");
         if (ru) p.set("ru", "1");
         if (y26) p.set("2026", "1");
+        if (hdr) p.set("hdr", "1");
         const lnk = document.getElementById("lnkRootPickerGo");
         if (lnk) {
           const qs = p.toString();
           lnk.href = "https://tapocket.github.io/monitor_full_database/" + (qs ? ("#" + qs) : "");
         }
       }
-      ["selRootBudget", "selRootPanel", "chkRootRu", "chkRoot2026"].forEach(id => {
+      ["selRootBudget", "selRootPanel", "chkRootRu", "chkRoot2026", "chkRootTrueHdr"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener("change", syncRootPickerUrl);
       });
       syncRootPickerUrl();
+      const frmS = document.getElementById("frmRootSearch");
+      if (frmS) {
+        frmS.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const q = ((document.getElementById("inpRootSearch") || {}).value || "").trim();
+          window.location.href = "https://tapocket.github.io/monitor_full_database/" + (q ? ("#q=" + encodeURIComponent(q)) : "");
+        });
+      }
+
+
+      fetch("https://tapocket.github.io/monitor_full_database/api/v1/summary.json", { cache: "no-cache" })
+        .then(r => r.ok ? r.json() : null)
+        .then(s => {
+          if (!s || !s.total_models) return;
+          const fmt = n => Number(n).toLocaleString("ru-RU");
+          const mEl = document.getElementById("statRootModels");
+          const cEl = document.getElementById("lblRootCtaModels");
+          const oEl = document.getElementById("statRootOled");
+          const mlEl = document.getElementById("statRootMiniled");
+          if (mEl) mEl.textContent = fmt(s.total_models);
+          if (cEl) cEl.textContent = fmt(s.total_models);
+          const oledVal = (s.counts && s.counts.oled) || s.oled_count;
+          const mlVal = (s.counts && s.counts.miniled) || s.miniled_count;
+          const rfVal = (s.counts && s.counts.direct_rf_cards) || s.direct_rf_cards;
+          const rfEl = document.getElementById("statRootDirectRf");
+          if (oEl && oledVal) oEl.textContent = fmt(oledVal);
+          if (mlEl && mlVal) mlEl.textContent = fmt(mlVal);
+          if (rfEl && rfVal) rfEl.textContent = fmt(rfVal) + "+";
+        }).catch(() => {});
     })();
   </script>
 </body>
