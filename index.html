@@ -3,25 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monitor_full_database — Открытая инженерная база мониторов</title>
+  <meta name="description" content="Открытая база 2 710 мониторов (85 брендов): лабораторные замеры OLED/Mini-LED/IPS, коды матриц, цены РФ с пошлиной, сравнение в лоб и 26 встроенных тестов проверки в ПВЗ." />
   <meta name="yandex-distribution-verification" content="xkr6xrfzbxub7md6" />
-  <meta http-equiv="refresh" content="0; url=https://tapocket.github.io/monitor_full_database/" />
-  <title>monitor_full_database — Открытая база мониторов</title>
+  <link rel="canonical" href="https://tapocket.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="monitor_full_database — 2 710 мониторов, 85 брендов" />
+  <meta property="og:description" content="Инженерный каталог мониторов: 361 OLED, 235 Mini-LED, подбор по сценариям, цены РФ и 26 тестов проверки матрицы." />
+  <meta property="og:url" content="https://tapocket.github.io/" />
+  <meta property="og:image" content="https://tapocket.github.io/monitor_full_database/og-cover.png" />
+  <link rel="icon" type="image/svg+xml" href="https://tapocket.github.io/monitor_full_database/favicon.svg" />
   <style>
-    body { font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
-    .card { max-width: 560px; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; }
-    h1 { margin: 0 0 12px; font-size: 28px; }
-    p { color: #cbd5e1; line-height: 1.5; margin: 0 0 20px; }
-    a.btn { display: inline-block; background: #005fb8; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 24px; border-radius: 10px; }
-    .ver { margin-top: 18px; font-size: 11px; color: #64748b; }
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
+      --muted: #475569; --accent: #005fb8; --accent-hover: #004c94; --chip: #eff6ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120; --card: #111827; --border: #1e293b; --text: #f1f5f9;
+        --muted: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --chip: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--chip); border: 1px solid var(--border); color: var(--accent); font-weight: 600; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 32px 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 24px; font-size: 16px; color: var(--muted); max-width: 760px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+      font-weight: 700; font-size: 15px; text-decoration: none; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--chip); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    h2 { margin: 32px 0 14px; font-size: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .card {
+      display: block; text-decoration: none; color: inherit; background: var(--card);
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; transition: 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 8px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .verify { font-size: 11px; opacity: 0.55; }
   </style>
-  <script>window.location.replace("https://tapocket.github.io/monitor_full_database/");</script>
 </head>
 <body>
-  <div class="card">
-    <h1>monitor_full_database</h1>
-    <p>Открытая база 2 710 мониторов (85 брендов, 361 OLED, 235 Mini-LED): подбор по 6 сценариям, сравнение в лоб, совместимость с PS5/Mac/GPU, история цен РФ и 14-шаговый тест ПВЗ.</p>
-    <a class="btn" href="https://tapocket.github.io/monitor_full_database/">Открыть каталог мониторов →</a>
-    <div class="ver">xkr6xrfzbxub7md6</div>
+  <div class="wrap">
+    <header>
+      <div class="brand">monitor_full_database</div>
+      <div class="badge">Открытый Zero-CDN портал • Обновляется ежедневно</div>
+    </header>
+
+    <section class="hero">
+      <h1>Инженерная база мониторов с реальными замерами и ценами РФ</h1>
+      <p class="lead">
+        Независимый справочник для выбора и проверки мониторов: точные коды матриц, лабораторные замеры яркости и отклика, расчёт итоговой цены «на руки» с учётом таможенной пошлины РФ, совместимость с PS5/Xbox/MacBook и 26 встроенных тестов проверки в ПВЗ.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://tapocket.github.io/monitor_full_database/">Открыть полный каталог (2 710 моделей) →</a>
+        <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=finder">Подобрать монитор по задачам</a>
+        <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=tests">Запустить тесты экрана в ПВЗ</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">2 710</div><div class="stat-lbl">Моделей в базе (85 брендов)</div></div>
+        <div class="stat"><div class="stat-num">361</div><div class="stat-lbl">OLED / QD-OLED / Tandem</div></div>
+        <div class="stat"><div class="stat-num">235</div><div class="stat-lbl">Mini-LED с зонами FALD</div></div>
+        <div class="stat"><div class="stat-num">415+</div><div class="stat-lbl">Прямых карточек DNS и РФ</div></div>
+        <div class="stat"><div class="stat-num">26</div><div class="stat-lbl">HiDPI-тестов проверки матрицы</div></div>
+      </div>
+    </section>
+
+    <h2>Основные разделы портала</h2>
+    <div class="grid">
+      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=catalog">
+        <h3>📊 Полная база и умные фильтры</h3>
+        <p>Поиск по брендам, диагонали, разрешению, герцовке, поколению матрицы, DP 2.1, HDMI 2.1, USB-C PD и KVM.</p>
+      </a>
+      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=market">
+        <h3>🛒 Рынок РФ и скидки</h3>
+        <p>Актуальные предложения в российских магазинах, динамика цен и автоматический расчёт пошлины при заказе из-за рубежа.</p>
+      </a>
+      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=flagships">
+        <h3>🏆 Флагманы и новинки</h3>
+        <p>Подборка топовых игровых и профессиональных моделей 2025–2026 годов с проверенными обзорами.</p>
+      </a>
+      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=compare">
+        <h3>⚖️ Сравнение в лоб (до 4 моделей)</h3>
+        <p>Сводная таблица характеристик и автоматический вердикт: что лучше по контрасту, скорости, портам и цене.</p>
+      </a>
+      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=guide">
+        <h3>📘 Гайд OLED vs Mini-LED и настройка</h3>
+        <p>Разбор технологий, практический чек-лист Windows 11 HDR Calibration, кабели VESA DP80 и подбор Overdrive.</p>
+      </a>
+      <a class="card" href="https://tapocket.github.io/monitor_full_database/#tab=tests">
+        <h3>🔬 26 HiDPI-тестов для проверки в ПВЗ</h3>
+        <p>Битые пиксели, IPS Glow, 9-зонный тинт, UFO Ghosting, VRR Flicker, FALD Blooming, резкость 1:1 и Chroma 4:4:4.</p>
+      </a>
+    </div>
+
+    <footer>
+      <div>
+        <strong>Источники и благодарности:</strong>
+        <a href="https://docs.google.com/spreadsheets/d/1wTcNBG28l6VL7BXuO_vIlj0ncRNvrCEExy-iGrNFARU/edit?gid=830910660#gid=830910660" target="_blank" rel="noopener">Таблица сообщества «МАНИТОРЫ» (Гоша)</a> •
+        <a href="https://tftcentral.co.uk/category/reviews" target="_blank" rel="noopener">TFTCentral</a> •
+        <a href="https://www.rtings.com/monitor" target="_blank" rel="noopener">RTINGS</a> •
+        <a href="https://www.displayspecifications.com/" target="_blank" rel="noopener">DisplaySpecifications</a> •
+        <a href="https://t.me/djun1" target="_blank" rel="noopener">«Джун» (Telegram)</a> •
+        <a href="https://testufo.com/ghosting" target="_blank" rel="noopener">Blur Busters TestUFO</a> •
+        <a href="https://vesa.org/displayport-developer/certified-components/" target="_blank" rel="noopener">VESA DisplayPort</a>
+      </div>
+      <div>
+        Открытый исходный код и JSON API:
+        <a href="https://github.com/tapocket/monitor_full_database" target="_blank" rel="noopener">GitHub tapocket/monitor_full_database</a> •
+        <a href="https://tapocket.github.io/monitor_full_database/api/v1/summary.json" target="_blank" rel="noopener">API summary.json</a>
+        <span class="verify">• xkr6xrfzbxub7md6</span>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
