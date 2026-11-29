@@ -5,15 +5,15 @@
   <meta name="theme-color" content="#f3f3f3" id="metaThemeColor" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>monitor_full_database — База мониторов</title>
-  <meta name="description" content="Открытая база 2 814 мониторов (87 брендов): замеры OLED/Mini-LED/IPS, коды матриц, цены РФ с пошлиной, сравнение и 26 HiDPI-тестов." />
+  <meta name="description" content="Открытая база 2 876 мониторов (87 брендов): замеры OLED/Mini-LED/IPS, коды матриц, цены РФ с пошлиной, сравнение и 26 HiDPI-тестов." />
   <meta name="yandex-distribution-verification" content="xkr6xrfzbxub7md6" />
   <link rel="canonical" href="https://tapocket.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="monitor_full_database — База мониторов" />
-  <meta property="og:description" content="Открытый каталог мониторов: 367 OLED, 214 Mini-LED, цены РФ, сравнение и 26 HiDPI-тестов экрана." />
+  <meta property="og:description" content="Открытый каталог мониторов: 379 OLED, 240 Mini-LED, цены РФ, сравнение и 26 HiDPI-тестов экрана." />
   <meta property="og:url" content="https://tapocket.github.io/" />
   <meta property="og:image" content="https://tapocket.github.io/monitor_full_database/og-cover.png" />
-  <link rel="icon" type="image/svg+xml" href="https://tapocket.github.io/monitor_full_database/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
     :root { color-scheme: light;
       --ui-bg: #f3f3f3; --ui-card: #ffffff; --ui-border: rgba(0, 0, 0, 0.08); --ui-border-strong: rgba(0, 0, 0, 0.16); --ui-text: #1b1b1b;
@@ -27,7 +27,7 @@
     }
     ::selection { background: rgba(0, 95, 184, 0.22); }
     body.dark ::selection { background: rgba(96, 205, 255, 0.26); }
-    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: rgba(128,128,128,.35) transparent; }
+    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--ui-border-strong) transparent; }
     *:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
     body {
       margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -117,6 +117,7 @@
       .search-row { flex-direction: column; }
       .cta-row .btn { width: 100%; justify-content: center; }
       .stats { grid-template-columns: repeat(2, 1fr); }
+      .btn, input, button { min-height: 36px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
       input::placeholder, .search-input::placeholder { color: var(--ui-muted); opacity: 0.85; }
@@ -127,6 +128,7 @@
     .winui-skip-link { position: fixed; left: 12px; top: -60px; z-index: 9999; padding: 8px 14px; border-radius: var(--ui-radius-md); background: var(--ui-accent); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; transition: top var(--ui-transition); }
     .winui-skip-link:focus { top: 12px; }
       .card:hover, .stat-tile:hover { background: var(--ui-surface-subtle); border-color: var(--ui-border-strong); }
+      @media print { header, .cta-row, .search-box, .winui-skip-link { display: none !important; } body { background: #fff !important; color: #000 !important; } .card, .stat-tile { border-color: #ccc !important; box-shadow: none !important; break-inside: avoid; } }
   </style>
 </head>
 <body>
@@ -161,17 +163,17 @@
       </form>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://tapocket.github.io/monitor_full_database/">
-          <span>Открыть базу (<span id="lblRootCtaModels">2 814</span>)</span>
+          <span>Открыть базу (<span id="lblRootCtaModels">2 816</span>)</span>
         </a>
         <a class="btn btn-secondary" href="https://tapocket.github.io/monitor_full_database/#tab=tests">
           <span>Ресурсы для тестов</span>
         </a>
       </div>
       <div class="stats">
-        <div class="stat"><div class="stat-num" id="statRootModels">2 814</div><div class="stat-lbl">Моделей (87 брендов)</div></div>
-        <div class="stat"><div class="stat-num" id="statRootOled">373</div><div class="stat-lbl">OLED / QD-OLED</div></div>
-        <div class="stat"><div class="stat-num" id="statRootMiniled">214</div><div class="stat-lbl">Mini-LED FALD</div></div>
-        <div class="stat"><div class="stat-num" id="statRootDirectRf">697+</div><div class="stat-lbl">Прямых карточек РФ</div></div>
+        <div class="stat"><div class="stat-num" id="statRootModels">2 876</div><div class="stat-lbl">Моделей (80 брендов)</div></div>
+        <div class="stat"><div class="stat-num" id="statRootOled">379</div><div class="stat-lbl">OLED / QD-OLED</div></div>
+        <div class="stat"><div class="stat-num" id="statRootMiniled">240</div><div class="stat-lbl">Mini-LED FALD</div></div>
+        <div class="stat"><div class="stat-num" id="statRootDirectRf">777</div><div class="stat-lbl">Прямых карточек РФ</div></div>
       </div>
     </section>
 
